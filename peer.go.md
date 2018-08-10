@@ -8,7 +8,7 @@ A manager will handle the connection and communication between peers. To ensure 
 - the genesis chain
 - the network id
 
-This is done through handshake.
+This is done through `Handshake()`.
 
 Each peer exposes a set of API that can be sent through the transport.
 
@@ -17,19 +17,20 @@ Peers read events from other peers and write events to other peers.
 Peers can be added by the protocol manager, and malicious peers can be removed too.
 
 Each peer exposes method that are useful for querying the peer:
-- broadcast()
-- close()
-- Info() returns the peer information
-- Head() retrieves the copy of the peer metadata
-- SetHead() set the head hash
-- MarkBlock() marks a block as known for the peer
-- MarkTransactions() marks a a transaction as known for the peer
-- SendTransactions() p2p.Send transactions to peers
-- AsyncSendTransactions() sends the transaction to a queue channel, which will execute the actual delivery
-- SendNewBlockHashes() send new block announcemnets
-- AsyncSendNewBlockHash() sends the block hashes to a queue channel, which wil lexecute the actual delivery to the peer
-- AsyncSendNewBlock() sends the block to the queue which will execute the actual delivery
-- SendNewBlock() sends the blocks to the p2p peer
+- newPeer(): returns a new peerfm
+- broadcast(): a separate process that listens to transactions, blocks and announcements (announcements are notifications of new blocks)
+- close(): close the process
+- Info(): returns the peer information
+- Head(): returns the current peer's head (hash and total difficulty)
+- SetHead(): updates the head hash and total difficulty of the peer
+- MarkBlock(): mark the block as known for the peer
+- MarkTransactions(): mark a transaction as known for the peer
+- SendTransactions(): send transactions to the peer
+- AsyncSendTransactions(): sends the transaction to a queue channel, which will execute the actual delivery
+- SendNewBlockHashes(): send new block announcemnets
+- AsyncSendNewBlockHash(): sends the block hashes to a queue channel, which wil lexecute the actual delivery to the peer
+- AsyncSendNewBlock(): sends the block to the queue which will execute the actual delivery
+- SendNewBlock(): sends the blocks to the p2p peer
 
 Peer set is a list of peers, and it has the following methods:
 
